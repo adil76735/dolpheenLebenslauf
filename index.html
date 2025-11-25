@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lebenslauf Dolpheen</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- jsPDF über CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Passwortschutz -->
+<div id="password-screen">
+  <div id="password-box">
+    <h3>Passwort eingeben</h3>
+    <input type="password" id="pw" placeholder="Passwort">
+    <button onclick="checkPW()">Login</button>
+    <p id="pw-msg" style="color:red;"></p>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <h2>Lebenslauf Dolpheen</h2>
+  <img src="https://assets.kununu.com/media/prod/profiles/logos/c1b22089-11cc-428d-9c09-f64d4bd6a879_1_662b78cc8d7a2.gif" alt="">
+</header>
+
+<!-- Form Container -->
+<div class="container">
+  <h3>Mitarbeiterprofil</h3>
+
+  <!-- Kurzbeschreibung -->
+  <label>Kurzbeschreibung</label>
+  <textarea id="kurzbeschreibung" placeholder="Stärken kurz zusammenfassen"></textarea>
+
+  <!-- Persönliche Daten -->
+  <h4>Persönliche Daten</h4>
+  <label>Vor- und Nachname</label>
+  <input id="name" placeholder="Max Mustermann">
+  <label>Geburtsjahr</label>
+  <input id="geburtsjahr" placeholder="1990">
+  <label>Staatsbürgerschaft</label>
+  <input id="staat" placeholder="Deutschland">
+
+  <!-- Sprachen -->
+  <h4>Sprachen (mindestens B1)</h4>
+  <label>Muttersprache</label>
+  <input id="muttersprache" placeholder="Deutsch">
+  <label>Weitere Sprachen</label>
+  <textarea id="sprachen" placeholder="Englisch C1, Französisch B2"></textarea>
+
+  <!-- Zertifikate -->
+  <h4>Zertifikate</h4>
+  <textarea id="zertifikate" placeholder="ISTQB Certified Tester, Tosca TA1 ..."></textarea>
+
+  <!-- Technologien -->
+  <h4>Technologien</h4>
+  <textarea id="technologien" placeholder="Selenium, TestNG, Java ..."></textarea>
+
+  <!-- Berufserfahrung -->
+  <h4>Berufserfahrung</h4>
+  <div id="jobs-container">
+    <div class="job-entry">
+      <label>Zeitraum</label>
+      <input class="zeitraum" placeholder="MM/YYYY - aktuell">
+      <label>Rolle</label>
+      <input class="rolle" placeholder="Softwaretester">
+      <label>Projekt / Branche</label>
+      <input class="projekt" placeholder="Bankwesen / Privat">
+      <label>Tätigkeiten</label>
+      <textarea class="taetigkeiten" placeholder="Beschreibung der Aufgaben"></textarea>
+      <label>Werkzeuge / Technologien</label>
+      <textarea class="tools" placeholder="Selenium, TestNG ..."></textarea>
+    </div>
+  </div>
+  <button onclick="addJob()">+ Projekt hinzufügen</button>
+
+  <button onclick="generatePDF()">Lebenslauf als PDF erstellen</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
